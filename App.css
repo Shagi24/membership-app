@@ -1,0 +1,221 @@
+/* ============================
+   Professional Employee Form
+=============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#edf4ff,#f7f9fc);
+    min-height:100vh;
+}
+
+/* Card */
+
+.card{
+    border:none !important;
+    border-radius:18px !important;
+    overflow:hidden;
+    margin-top:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 45px rgba(0,0,0,.12);
+}
+
+/* Header */
+
+.card-header{
+    background:linear-gradient(90deg,#2563eb,#4f46e5,#7c3aed) !important;
+    color:#fff !important;
+    padding:20px 30px !important;
+    border:none !important;
+}
+
+.card-header h4{
+    margin:0;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+/* Body */
+
+.card-body{
+    background:#fff;
+    padding:35px !important;
+}
+
+/* Labels */
+
+label{
+    font-weight:600;
+    color:#374151;
+    margin-bottom:7px;
+}
+
+/* Inputs */
+
+.form-control,
+.form-select{
+    border-radius:10px !important;
+    border:1px solid #dbe3ec !important;
+    height:48px;
+    padding:10px 15px;
+    font-size:15px;
+    transition:.3s;
+    background:#f8fbff;
+}
+
+.form-control:hover,
+.form-select:hover{
+    border-color:#60a5fa !important;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#2563eb !important;
+    box-shadow:0 0 0 .25rem rgba(37,99,235,.15) !important;
+    background:#fff;
+}
+
+/* Space */
+
+.mb-3{
+    margin-bottom:22px !important;
+}
+
+/* Buttons */
+
+.btn{
+    border:none !important;
+    border-radius:10px;
+    font-weight:600;
+    padding:11px 28px;
+    transition:.3s;
+}
+
+/* Save */
+
+.btn-success{
+    background:linear-gradient(90deg,#10b981,#22c55e) !important;
+}
+
+.btn-success:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(16,185,129,.3);
+}
+
+/* Clear */
+
+.btn-secondary{
+    background:linear-gradient(90deg,#64748b,#475569) !important;
+}
+
+.btn-secondary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(100,116,139,.3);
+}
+
+/* Table */
+
+.table{
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:linear-gradient(90deg,#2563eb,#4f46e5);
+    color:white;
+}
+
+.table thead th{
+    border:none;
+    padding:16px;
+    font-weight:600;
+}
+
+.table tbody td{
+    vertical-align:middle;
+    padding:16px;
+}
+
+.table tbody tr{
+    transition:.25s;
+}
+
+.table tbody tr:hover{
+    background:#eef5ff;
+}
+
+/* Edit Button */
+
+.btn-warning{
+    background:#f59e0b !important;
+    color:white !important;
+}
+
+.btn-warning:hover{
+    background:#d97706 !important;
+}
+
+/* Delete Button */
+
+.btn-danger{
+    background:#ef4444 !important;
+}
+
+.btn-danger:hover{
+    background:#dc2626 !important;
+}
+
+/* Form animation */
+
+.card{
+    animation:fadeUp .5s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.card-body{
+    padding:25px !important;
+}
+
+}
+
+@media(max-width:768px){
+
+.card-header h4{
+    font-size:20px;
+}
+
+.btn{
+    width:100%;
+    margin-bottom:10px;
+}
+
+}
