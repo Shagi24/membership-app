@@ -63,6 +63,39 @@ router.post('/save1', async (req, res) => {
 });
 
 //============================================================================== //
+//------------------- SEARCH MEMBERS BY KEYWORD (ID / NAME / NIC) -------------- //
+//============================================================================== //
+
+router.get('/members/search/:keyword', async (req, res) => {
+    try {
+        const keyword = req.params.keyword.trim();
+
+        if (!keyword) {
+            return res.status(400).json({ message: "Keyword is required" });
+        }
+
+        // Build a case-insensitive regex to match Member_ID, Full_Name, NIC, or Member_Category
+        const regex = new RegExp(keyword, 'i');
+        const numericKeyword = Number(keyword);
+
+        const employee = await Registration.find({
+            $or: [
+                { Full_Name: regex },
+                { NIC: regex },
+                { Member_Category: regex },
+                ...(isNaN(numericKeyword) ? [] : [{ Member_ID: numericKeyword }])
+            ]
+        });
+
+        res.status(200).json(employee);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+        console.log("Error searching members:", error);
+    }
+});
+
+
+//============================================================================== //
 //------------------------- GET ALL MEMBER DETAILS ---------------------------- //
 //============================================================================== //
 
